@@ -1,0 +1,16 @@
+{
+  "title": "File server",
+  "type": "switch",
+  "status": "copyparty-share status | grep -q '^Running'",
+  "start": "copyparty-share start",
+  "stop": "copyparty-share stop",
+  "info": "copyparty-share url; sed -n '/^\\[accounts\\]/,/^\\[/{s/^ *\\([^#[ :][^:]*\\): *\\(.*\\)$/\\1: \\2/p}' ~/.copyparty/share.conf",
+  "ready": "curl -s -o /dev/null -m 2 http://127.0.0.1:$(sed -n 's/^ *p: *\\([0-9]*\\).*/\\1/p' ~/.copyparty/share.conf | head -n 1)/",
+  "deed": "fileserver_toggle",
+  "deeds": {
+    "fileserver_toggle": {
+      "group": "modules",
+      "xp": 2
+    }
+  }
+}
